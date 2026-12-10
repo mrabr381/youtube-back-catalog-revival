@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="YouTube Back Catalog Revival — ranked refresh queue for old videos">
+  <rect width="1280" height="360" fill="#1c1917"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#f59e0b"/>
+  <text x="64" y="104" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="54" font-weight="800" fill="#ffffff">YouTube <tspan fill="#fbbf24">Back Catalog Revival</tspan></text>
+  <text x="64" y="152" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="24" fill="#d6d3d1">Which old videos are worth refreshing? Score the library, fix the packaging leak, retest in 14 days.</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="19">
+    <rect x="64" y="196" width="1120" height="52" rx="10" fill="#292524"/>
+    <text x="88" y="230" fill="#fbbf24" font-weight="700">#1</text>
+    <text x="140" y="230" fill="#ffffff">The Lost Village of Ashcombe</text>
+    <text x="620" y="230" fill="#a8a29e">184,200 imp · CTR 2.1% vs 5.2% median · 58.4% viewed</text>
+    <text x="1110" y="230" fill="#fbbf24" font-weight="700">571.02</text>
+    <rect x="64" y="260" width="1120" height="52" rx="10" fill="#292524"/>
+    <text x="88" y="294" fill="#fbbf24" font-weight="700">#2</text>
+    <text x="140" y="294" fill="#ffffff">Kings, Castles and a Vanished Crown</text>
+    <text x="620" y="294" fill="#a8a29e">142,750 imp · CTR 2.6% · retention healthy</text>
+    <text x="1110" y="294" fill="#fbbf24" font-weight="700">363.77</text>
+  </g>
+  <text x="64" y="340" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" fill="#a8a29e">score = (impressions ÷ 1,000) × CTR gap × retention health × recency — free, local, no account</text>
+</svg>

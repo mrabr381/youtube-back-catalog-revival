@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Back Catalog Revival — Which Old Videos Are Worth Refreshing?</title>
+<meta name="description" content="YouTube back catalog optimization from a library CSV: score every old video by impressions x CTR gap x retention health x recency, get a ranked top-10 revival queue with refresh briefs (3 titles, thumbnail text, chapter/description fixes), a 14-day retest plan, and a leave-alone list. Free, in your browser.">
+<style>
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#1c1917;color:#111827}
+  header{background:#1c1917;color:#fff;padding:20px}
+  header h1{margin:0;font-size:24px}
+  header h1 span{color:#fbbf24}
+  header p{margin:6px 0 0;color:#d6d3d1;max-width:880px;line-height:1.5}
+  main{display:grid;grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:20px;padding:20px;max-width:1280px;margin:0 auto;align-items:start}
+  main>*{min-width:0}
+  @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+  .panel{background:#fff;border-radius:12px;padding:18px;margin-bottom:20px}
+  .panel h2{margin:0 0 6px;font-size:18px}
+  .panel h3{margin:18px 0 6px;font-size:15px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+  textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #d6d3d1;border-radius:8px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:#fafaf9;resize:vertical}
+  input[type=file]{width:100%;min-width:0;font:inherit;font-size:13.5px;padding:8px 0}
+  button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600}
+  .btn-primary{background:#b45309;color:#fff}
+  .btn-ghost{background:#e7e5e4;color:#111827}
+  .btn-sample{background:#fef3c7;color:#92400e;border:1px solid #fde68a;width:100%}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .hint{font-size:13px;color:#57534e;line-height:1.5}
+  .error-box{display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px;line-height:1.55;margin-top:12px;overflow-wrap:anywhere}
+  .warn-box{display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;line-height:1.55;margin-top:12px;font-size:13.5px}
+  .fmt-box{background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+  .fmt-box code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;overflow-wrap:anywhere}
+  .formula{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}
+  /* Summary */
+  .stat-row{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 4px}
+  .stat{min-width:104px}
+  .stat .n{font-size:27px;font-weight:800;line-height:1.1}
+  .stat .l{font-size:12px;color:#78716c;font-weight:600}
+  /* Queue */
+  .queue-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e7e5e4;border-radius:12px;padding:13px 14px;margin:0 0 10px;font-weight:400}
+  .queue-item:hover{border-color:#f59e0b}
+  .queue-item.active{border-color:#b45309;background:#fffbeb;box-shadow:0 0 0 1px #b45309 inset}
+  .queue-item .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rank{flex:0 0 auto;background:#b45309;color:#fff;font-weight:800;border-radius:8px;padding:2px 9px;font-size:13px}
+  .queue-item .t{font-weight:700;font-size:15px;line-height:1.4;overflow-wrap:anywhere;flex:1 1 200px;min-width:0}
+  .score{flex:0 0 auto;font-weight:800;color:#b45309;font-size:16px}
+  .score-bar{display:block;height:8px;border-radius:999px;background:#f5f5f4;overflow:hidden;margin:8px 0 6px}
+  .score-bar>div{height:100%;background:#f59e0b}
+  .reason{font-size:13.5px;color:#44403c;line-height:1.55;overflow-wrap:anywhere}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+  .chip{background:#f5f5f4;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;white-space:nowrap}
+  .chip b{color:#b45309}
+  /* Brief */
+  .brief-title{font-size:17px;font-weight:800;line-height:1.4;overflow-wrap:anywhere;margin:2px 0 8px}
+  ol.titles{margin:6px 0;padding-left:22px}
+  ol.titles li{padding:5px 0;line-height:1.5;overflow-wrap:anywhere}
+  .thumb-box{background:#1c1917;color:#fbbf24;border-radius:10px;padding:14px;text-align:center;font-size:24px;font-weight:900;letter-spacing:.02em;overflow-wrap:anywhere;margin:8px 0}
+  .fix-box{background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px;padding:11px 12px;line-height:1.6;font-size:13.5px;margin:8px 0;overflow-wrap:anywhere}
+  ol.steps{margin:6px 0;padding-left:22px}
+  ol.steps li{padding:6px 0;line-height:1.6;border-bottom:1px solid #f5f5f4;overflow-wrap:anywhere}
+  /* Leave alone */
+  .leave-item{border:1px solid #e7e5e4;border-radius:10px;padding:11px 12px;margin:0 0 8px}
+  .leave-item .t{font-weight:700;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:800;font-size:11.5px;margin-left:6px;vertical-align:middle}
+  .badge.healthy{background:#dcfce7;color:#166534}
+  .badge.hopeless-retention,.badge.hopeless-impressions{background:#fee2e2;color:#991b1b}
+  .leave-item .reason{margin-top:5px}
+  footer.site-footer{max-width:1280px;margin:0 auto 30px;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;text-align:center}
+  footer.site-footer a.star-link{color:#fbbf24;font-weight:600;text-decoration:none;font-size:15px}
+  footer.site-footer p{color:#a8a29e;font-size:12.5px;max-width:880px;line-height:1.5;margin:0}
+  @media(max-width:640px){
+    main{padding:12px;gap:14px}
+    .panel{padding:14px}
+    .actions button{flex:1 1 auto}
+    .stat .n{font-size:22px}
+    .thumb-box{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>YouTube <span>Back Catalog Revival</span></h1>
+  <p>You have 50–500 old videos. Some still get impressions but underperform — which ones deserve an hour of refresh work? Paste your library numbers and get a ranked <b>revival queue</b> scored by impressions × CTR gap × retention health × recency, a refresh brief per video, a 14-day retest plan, and an honest <b>leave-alone list</b>. Everything runs locally in your browser; no account, no upload, no server.</p>
+</header>
+
+<main>
+  <div>
+    <section class="panel" aria-labelledby="input-h">
+      <h2 id="input-h">1 · Your video library</h2>
+      <p class="hint">Start with the bundled 100-video sample (fictional history channel “Old Stones History”), then paste your own CSV or upload the file. Try it: raise the #1 video's CTR in the CSV to the channel median and re-analyse — it drops out of the queue.</p>
+      <div class="actions">
+        <button class="btn-sample" id="sample-btn" type="button">Load 100-video sample library</button>
+      </div>
+      <label for="csv-input">CSV — one row per video</label>
+      <textarea id="csv-input" rows="10" spellcheck="false" aria-describedby="fmt-hint"></textarea>
+      <label for="csv-file">…or upload a .csv file</label>
+      <input type="file" id="csv-file" accept=".csv,text/csv,text/plain">
+      <div class="actions">
+        <button class="btn-primary" id="analyze-btn" type="button">Score my library</button>
+        <button class="btn-ghost" id="template-btn" type="button">Copy CSV template</button>
+      </div>
+      <div class="error-box" id="error-box" role="alert"></div>
+      <div class="warn-box" id="warn-box"></div>
+      <h3>CSV format</h3>
+      <div class="fmt-box" id="fmt-hint">
+        Header row (Studio-style aliases like “Impressions click-through rate” also work):<br>
+        <code>title,publish_date,impressions,ctr,views,avg_view_pct,has_chapters,description_length</code><br>
+        Required: <code>title</code>, <code>impressions</code>, <code>ctr</code> (%). The rest sharpen the briefs: publish date drives recency, avg % viewed drives retention health, chapters/description drive the fix list.
+      </div>
+      <h3>The score</h3>
+      <div class="formula">
+        <b>score = (impressions ÷ 1,000) × CTR gap × retention health × recency</b><br>
+        CTR gap = channel median CTR − this video's CTR (points, never below 0) · retention health = avg % viewed ÷ 50, capped at 1 · recency = 1.0 for videos ≤180 days old, decaying to 0.3 at 3 years (age measured from your newest video). A high score = YouTube already shows it, viewers click it less than usual, and those who click stay — packaging is the leak.
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <section class="panel" aria-labelledby="summary-h">
+      <h2 id="summary-h">2 · Library at a glance</h2>
+      <div id="summary"><p class="hint">Loading the sample library…</p></div>
+    </section>
+
+    <section class="panel" aria-labelledby="queue-h">
+      <h2 id="queue-h">3 · Revival queue — refresh these first</h2>
+      <p class="hint">Top 10 by revival ROI. Click a video to see its refresh brief and 14-day retest plan.</p>
+      <div id="queue"></div>
+      <div id="also"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="brief-h">
+      <h2 id="brief-h">4 · Refresh brief + 14-day retest</h2>
+      <div id="brief"><p class="hint">Pick a video from the queue.</p></div>
+    </section>
+
+    <section class="panel" aria-labelledby="leave-h">
+      <h2 id="leave-h">5 · Leave alone</h2>
+      <p class="hint">Healthy videos (packaging already works — don't risk it) and hopeless ones (no impressions to convert, or retention too weak for packaging to save).</p>
+      <div id="leave"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a class="star-link" href="https://github.com/mrabr381/youtube-back-catalog-revival">★ Star on GitHub</a>
+  <a class="star-link" href="https://www.buymeacoffee.com/muhammadabubakar">☕ Buy Me a Coffee</a>
+  <p>Scores are triage, not predictions. A refresh can hurt if done blindly — change ONE element, record the before numbers, and compare at day 14. Sample data is fictional. Free &amp; open source (MIT) by Muhammad AbuBakar Azam.</p>
+</footer>
+
+<script src="revival.js"></script>
+<script src="samples-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
